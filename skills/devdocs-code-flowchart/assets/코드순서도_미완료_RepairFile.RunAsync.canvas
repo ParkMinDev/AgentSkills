@@ -1,0 +1,112 @@
+{
+	"nodes":[
+		{"id":"run","type":"group","x":-1200,"y":0,"width":4560,"height":4840,"color":"#64748b","label":"[가상 예시] RepairFile.RunAsync | 시간 0.520초 | 최대 전용 32.10MB"},
+		{
+			"id":"start",
+			"type":"text",
+			"text":"### 파일 수리 시작",
+			"x":760,
+			"y":100,
+			"width":700,
+			"height":200,
+			"color":"6",
+			"styleAttributes":{"shape":"pill","textAlign":"center"}
+		},
+		{"id":"entry","type":"text","text":"### RepairFile.RunAsync\n\n`public Task<RepairResult> RunAsync(CancellationToken cancellationToken)`","x":560,"y":400,"width":1100,"height":360,"color":"6"},
+		{"id":"parallel","type":"group","x":100,"y":940,"width":2020,"height":1220,"color":"#3b82f6","label":"병렬 처리 | 시간 0.410초 | 최대 전용 32.10MB"},
+		{"id":"download","type":"group","x":150,"y":1060,"width":820,"height":1050,"color":"#3b82f6","label":"다운로드 · 작업자 최대 4개"},
+		{"id":"verify","type":"group","x":1250,"y":1060,"width":820,"height":1050,"color":"#3b82f6","label":"검증 · 작업자 최대 2개"},
+		{
+			"id":"download-file",
+			"type":"text",
+			"text":"### 파일 다운로드\n\n**변경** · 이어받기를 지원합니다.",
+			"x":190,
+			"y":1220,
+			"width":740,
+			"height":300,
+			"color":"1",
+			"styleAttributes":{"revisionEmphasis":"current"}
+		},
+		{"id":"downloaded","type":"text","text":"### FileDownloaded\n\n받은 파일을 넘깁니다.","x":190,"y":1720,"width":740,"height":260,"color":"6"},
+		{"id":"verify-queue","type":"text","text":"### 검증 대기열\n\n검사할 파일을 쌓습니다.","x":1290,"y":1220,"width":740,"height":260,"color":"4"},
+		{
+			"id":"verify-file",
+			"type":"text",
+			"text":"### 파일 검증\n\n크기와 해시를 확인합니다.",
+			"x":1290,
+			"y":1720,
+			"width":740,
+			"height":260,
+			"color":"1",
+			"styleAttributes":{"memoryPeak":"observed"}
+		},
+		{"id":"join","type":"text","text":"### 모든 작업 합류\n\n모든 파일이 끝날 때까지 기다립니다.","x":660,"y":2360,"width":900,"height":300,"color":"4"},
+		{
+			"id":"check",
+			"type":"text",
+			"text":"### 모두 정상인가?",
+			"x":760,
+			"y":2780,
+			"width":700,
+			"height":420,
+			"color":"4",
+			"styleAttributes":{"shape":"diamond","textAlign":"center"}
+		},
+		{
+			"id":"apply",
+			"type":"text",
+			"text":"### [예정] RepairFile.ApplyAsync\n\n**추가** · 검증한 파일로 바꿉니다.",
+			"x":610,
+			"y":3520,
+			"width":1000,
+			"height":300,
+			"color":"3",
+			"styleAttributes":{"shape":"predefined-process","revisionEmphasis":"current"}
+		},
+		{"id":"cleanup","type":"text","text":"### 임시 파일 정리\n\n다운로드한 사본을 지웁니다.","x":660,"y":4120,"width":900,"height":280,"color":"3"},
+		{
+			"id":"end",
+			"type":"text",
+			"text":"### 수리 종료",
+			"x":760,
+			"y":4540,
+			"width":700,
+			"height":200,
+			"color":"6",
+			"styleAttributes":{"shape":"pill","textAlign":"center"}
+		},
+		{"id":"cancel","type":"text","text":"### 취소 처리\n\n새 작업을 받지 않습니다.","x":-1060,"y":1420,"width":760,"height":260,"color":"4"},
+		{"id":"error","type":"text","text":"### 오류 기록\n\n실패한 파일을 남깁니다.","x":2460,"y":2860,"width":760,"height":260,"color":"4"},
+		{"id":"deleted","type":"group","x":-1200,"y":5080,"width":1100,"height":600,"color":"1","label":"삭제 예정"},
+		{"id":"deleted-download","type":"text","text":"### 전체 파일 다시 받기\n\n**삭제 예정** · 기존 [파일 다운로드] 위치\n\n이어받기로 대체합니다.","x":-1100,"y":5180,"width":900,"height":400,"color":"1"}
+	],
+	"edges":[
+		{"id":"start-to-entry","fromNode":"start","fromSide":"bottom","toNode":"entry","toSide":"top","color":"#16A34A"},
+		{"id":"entry-to-parallel","fromNode":"entry","fromSide":"bottom","toNode":"parallel","toSide":"top","color":"#16A34A"},
+		{"id":"download-file-to-downloaded","fromNode":"download-file","fromSide":"bottom","toNode":"downloaded","toSide":"top","color":"#16A34A"},
+		{
+			"id":"downloaded-to-verify-queue",
+			"fromNode":"downloaded",
+			"fromSide":"right",
+			"toNode":"verify-queue",
+			"toSide":"left",
+			"color":"#60a5fa",
+			"label":"이벤트 · 받은 파일",
+			"styleAttributes":{"path":"dotted"}
+		},
+		{"id":"verify-queue-to-verify-file","fromNode":"verify-queue","fromSide":"bottom","toNode":"verify-file","toSide":"top","color":"#16A34A"},
+		{"id":"parallel-to-join","fromNode":"parallel","fromSide":"bottom","toNode":"join","toSide":"top","color":"#16A34A"},
+		{"id":"join-to-check","fromNode":"join","fromSide":"bottom","toNode":"check","toSide":"top","color":"#16A34A"},
+		{"id":"check-to-apply","fromNode":"check","fromSide":"bottom","toNode":"apply","toSide":"top","color":"#16A34A","label":"예"},
+		{"id":"check-to-error","fromNode":"check","fromSide":"right","toNode":"error","toSide":"left","color":"#DC2626","label":"아니요"},
+		{"id":"parallel-to-cancel","fromNode":"parallel","fromSide":"left","toNode":"cancel","toSide":"right","color":"#EAB308","label":"사용자 취소"},
+		{"id":"apply-to-cleanup","fromNode":"apply","fromSide":"bottom","toNode":"cleanup","toSide":"top","color":"#64748B","label":"공통 정리"},
+		{"id":"error-to-cleanup","fromNode":"error","fromSide":"bottom","toNode":"cleanup","toSide":"right","color":"#64748B","label":"공통 정리"},
+		{"id":"cancel-to-cleanup","fromNode":"cancel","fromSide":"bottom","toNode":"cleanup","toSide":"left","color":"#64748B","label":"공통 정리"},
+		{"id":"cleanup-to-end","fromNode":"cleanup","fromSide":"bottom","toNode":"end","toSide":"top","color":"#16A34A"}
+	],
+	"metadata":{
+		"version":"1.0-1.0",
+		"frontmatter":{}
+	}
+}

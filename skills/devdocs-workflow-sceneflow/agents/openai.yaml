@@ -1,0 +1,9 @@
+interface:
+  display_name: "DevDocs Workflow Sceneflow"
+  short_description: "화면 이미지와 화살표로 화면 흐름도를 만듭니다"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#0A6CFF"
+  default_prompt: "$devdocs-workflow-sceneflow 스킬로 화면 흐름도를 만들어줘."
+policy:
+  allow_implicit_invocation: true

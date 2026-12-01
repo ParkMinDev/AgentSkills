@@ -25,7 +25,7 @@ claude plugin install turn-meter@ai-agentkit
 claude plugin install change-report@ai-agentkit
 ```
 
-기존 설치를 갱신할 때는 저장소에서 `git pull --ff-only` 후 `claude plugin update agent-skills@ai-agentkit --scope user`를 실행하고 Claude Code를 재시작합니다. 버전 0.4.0부터 게임 기획서 스킬은 `workflow-game-design`으로 제공됩니다. 버전 0.5.0부터 `show-result`는 없어지고 계획 설명용 `show-plan`이 추가되었으며, `show-class-shape`는 `show-signature`로 이름이 바뀌었습니다. 공통 지침은 `~/.claude/CLAUDE.md`에 아래 한 줄을 두어 불러옵니다(경로는 PC에 맞게 수정).
+기존 설치를 갱신할 때는 저장소에서 `git pull --ff-only` 후 `claude plugin update agent-skills@ai-agentkit --scope user`를 실행하고 Claude Code를 재시작합니다. 버전 0.5.0부터 `show-result`는 없어지고 계획 설명용 `show-plan`이 추가되었으며, `show-class-shape`는 `show-signature`로 이름이 바뀌었습니다. 버전 0.6.0부터 `workflow-game-design`은 `devdocs-workflow-sceneflow`로, `workflow-planning-execute`는 `devdocs-workflow-planning-execute`로, `save-code-flowchart`는 `devdocs-code-flowchart`로 이름이 바뀌었고, `organize-obsidian-assets`는 없어졌습니다. `devdocs-workflow-sceneflow`는 기획서 대신 화면 흐름도만 다룹니다. 화면 흐름도, 작업계획, 코드 순서도의 위치는 `organize-by-type`으로 정합니다. 세 파일 모두 이름에 `미완료`나 `완료`를 표시합니다. 기존 파일은 요청할 때만 옮깁니다. 공통 지침은 `~/.claude/CLAUDE.md`에 아래 한 줄을 두어 불러옵니다(경로는 PC에 맞게 수정).
 
 ```
 @D:/WorkSpace/ParkMinDev/Solutions/AI-AgentKit/config/AGENTS.md
@@ -35,13 +35,13 @@ claude plugin install change-report@ai-agentkit
 
 | 스킬                                                                     | 용도                                                                                                                                                                                                                                                                                                                 |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [workflow-game-design](skills/workflow-game-design/SKILL.md) | 게임별 대표 Obsidian Canvas 기획서에 규칙·데이터 표·플레이 흐름·시안을 함께 관리합니다. 게임마다 기존 대표 기획서를 갱신하며, 배치는 기본으로 시각 확인하며, 사용자가 생략을 요청하면 건너뜁니다. 새 기획서의 기본 경로는 `<프로젝트명>.DevDocs/기획/<게임명> 기획서.canvas`입니다. 캡슐·마름모 표시는 Advanced Canvas를 사용합니다. |
-| [workflow-planning-execute](skills/workflow-planning-execute/SKILL.md) | 워크플로우: 계획 파일을 만들고 고치고(저장·문서·“작업계획에 반영”), 그 파일대로 실행하고, 완료되면 전체 계획에 기록하고 작업 파일을 `planning/완료/`로 옮깁니다. 전체 계획은 ✍️ 사용자 메모 · 📋 계획(진행 중·남은 계획) · ✅ 검증(남은 검증) · 🏁 완료(계획·검증) · 📌 고정 방침 · 🤖 에이전트 참고 영역, 작업계획은 ✍️ 사용자 메모 · 📦 결과물(`show-plan`의 파일구조 파트) · 📝 계획 요약 · 🔢 작업 순서 · ✅ 검증 · 🤖 에이전트용 계획으로 쓰고, 계획이 바뀌면 최신 계획으로 다시 씁니다. |
+| [devdocs-workflow-sceneflow](skills/devdocs-workflow-sceneflow/SKILL.md) | 게임과 앱의 화면 흐름도를 Obsidian Canvas로 만들고 고칩니다. 카드 하나에 제목·설명·이미지를 넣고, 기능별로 대표 화면에서 상세 화면을 오른쪽으로 잇습니다. 설정처럼 어느 화면에서나 열 수 있는 화면은 시작·종료 노드가 있는 별도 파일로 만듭니다. 구현된 화면은 초록 카드에 실제 화면을, 미구현 화면은 주황 카드에 시안을 넣습니다. 구현 여부를 확인하지 못한 화면은 빨간 카드에 `확인 필요`로 표시합니다. 기존 흐름도의 모양은 요청할 때만 바꾸고, 사용자가 생략하라고 하지 않으면 Obsidian에서 화면을 확인합니다. 새 파일의 이름은 `화면흐름도_<상태>_<흐름 이름>.canvas`이고 위치는 `organize-by-type`으로 정하며, 모든 화면이 구현됐을 때만 `완료`로 씁니다. 캡슐·마름모 표시는 Advanced Canvas를 사용합니다. |
+| [devdocs-workflow-planning-execute](skills/devdocs-workflow-planning-execute/SKILL.md) | 워크플로우: 계획 파일을 만들고 고치고(저장·문서·“작업계획에 반영”), 그 파일대로 실행하고, 완료되면 전체 계획에 기록하고 파일 이름의 `미완료`를 `완료`로 바꿉니다. 새 작업계획의 이름은 `작업계획_<상태>_<작업명>.md`이고, 위치는 `organize-by-type`으로 정합니다. 전체 계획은 ✍️ 사용자 메모 · 📋 계획(진행 중·남은 계획) · ✅ 검증(남은 검증) · 🏁 완료(계획·검증) · 📌 고정 방침 · 🤖 에이전트 참고 영역, 작업계획은 ✍️ 사용자 메모 · 📦 결과물(`show-plan`의 파일구조 파트) · 📝 계획 요약 · 🔢 작업 순서 · ✅ 검증 · 🤖 에이전트용 계획으로 쓰고, 계획이 바뀌면 최신 계획으로 다시 씁니다. |
 | [show-plan](skills/show-plan/SKILL.md) | 계획 설명: 계획을 세우거나 설명할 때 설명 스킬을 쓰라고 직접 요청하면, 파일구조·추가·삭제·수정 순서로 나눠 설명합니다. |
 | [show-signature](skills/show-signature/SKILL.md)                   | 결과물 표현: 시그니처를 요청하면 클래스·인터페이스·공개 API의 선언을 구현 없이 보여 줍니다. 기존 선언이 바뀌면 `show-diff`를 적용합니다.                                                                                                                                                                                                                                |
 | [show-diff](skills/show-diff/SKILL.md)                                 | 결과물 표현 공통: 디프나 diff를 요청하거나 다른 스킬이 쓰라고 하면, 변경점은 `diff` 블록에 추가·수정·삭제로 나눠 표시하고 완성본은 `text` 블록으로 보여 줍니다. 수정은 이름만 바뀌면 `+ 이전 이름 → 새 이름 (수정)`, 내용이 바뀌면 `(수정: 어떻게 바뀌는지)`로 씁니다.                                                                                                                                              |
-| [save-code-flowchart](skills/save-code-flowchart/SKILL.md)             | 코드의 실행 흐름을 그린 순서도 Canvas를 만들거나 복사·수정하거나 노드를 추가·삭제할 때 적용합니다(작업·검증 절차도와 기획서 Canvas 제외). 예시 순서도를 기준으로 노드 설명 범례, 함수 펼침·접힘, 병렬 영역, 변경 노드 광택, 메모리 피크 배지, 하단 삭제 영역과 요청한 시간/메모리 수치를 표시합니다.                                                                                                                                 |
-| [organize-obsidian-assets](skills/organize-obsidian-assets/SKILL.md) | Obsidian 문서 전용 자료를 문서 옆의 .Data 폴더에 배치하고 이동한 참조를 갱신합니다. |
+| [devdocs-code-flowchart](skills/devdocs-code-flowchart/SKILL.md)             | 코드의 실행 흐름을 그린 순서도 Canvas를 만들거나 복사·수정하거나 노드를 추가·삭제할 때 적용합니다(작업·검증 절차도와 화면 흐름도 제외). 정의와 순서도 예시를 기준으로 캔버스 상단의 정의, 함수 펼침·접힘, 병렬 영역, 변경 노드 광택, 메모리 피크 배지, 하단 삭제 영역과 요청한 시간/메모리 수치를 표시합니다.                                                                                                                                 |
+| [organize-by-type](skills/organize-by-type/SKILL.md) | 파일 정리: 루트를 기준으로 파일 타입별로 나누고, 그 안을 용도별로 나눕니다. 타입별 정리를 요청하거나 유니티·옵시디언 파일의 위치를 정할 때 적용하며, 루트를 모르면 먼저 묻습니다. |
 | [workflow-package-dev-push](skills/workflow-package-dev-push/SKILL.md) | PackageDev와 자체 패키지의 의존 버전, 변경 이력, 커밋·푸시 및 지정 프로젝트 적용을 처리합니다.                                                                                                                                                                                                                                                       |
 | [show-text-tree](skills/show-text-tree/SKILL.md)                       | 결과물 표현: 트리를 요청하면 Unity 오브젝트·컴포넌트, 폴더·파일 및 일반 계층 정보를 텍스트 트리로 보여 줍니다. 변경을 표현할 때는 `show-diff`를 적용합니다.                                                                                                                                                                                                                                                         |
 | [csharp-project-style](skills/csharp-project-style/SKILL.md)           | Unity 및 일반 C# 코드의 선언·멤버 순서·비동기·직렬화 필드 스타일을 적용합니다.                                                                                                                                                                                                                                                                  |
@@ -56,7 +56,9 @@ Windows에서 턴별 토큰 사용량을 보려면 [Codex 턴미터 실행 안�
 
 이 저장소를 복제한 뒤 저장소 루트에서 PowerShell로 실행합니다.
 
-Canvas의 이번 변경은 노드 자기 색의 광택으로, 메모리 피크는 개별 노드 오른쪽 위 빨간 배지로 구분하며 노드 글꼴만 1.7배로 키웁니다. 표시 방식은 [예시 순서도](skills/save-code-flowchart/assets/예시%20순서도.canvas)에 모두 담겨 있습니다. 재사용할 스타일은 [canvas-node-emphasis.css](skills/save-code-flowchart/assets/canvas-node-emphasis.css)에 있으며, 허용된 보관소에 별도로 설치·활성화합니다. 스킬 복사만으로 Obsidian 설정이 변경되지는 않습니다.
+Canvas의 이번 변경은 노드 자기 색의 광택으로, 메모리 피크는 개별 노드 오른쪽 위 빨간 배지로 구분하며 노드 글꼴만 1.7배로 키웁니다. 표시 방식은 [정의 예시](skills/devdocs-code-flowchart/assets/코드순서도_정의.canvas)와 [순서도 예시](skills/devdocs-code-flowchart/assets/코드순서도_미완료_RepairFile.RunAsync.canvas)에 담겨 있습니다. 재사용할 스타일은 [canvas-node-emphasis.css](skills/devdocs-code-flowchart/assets/canvas-node-emphasis.css)에 있으며, 허용된 보관소에 별도로 설치·활성화합니다. 스킬 복사만으로 Obsidian 설정이 변경되지는 않습니다.
+
+그룹 제목을 키우고, 줌을 바꿔도 그룹 제목과 화살표 글자가 캔버스에서 차지하는 크기를 고정하려면 [canvas-labels.css](skills/devdocs-workflow-sceneflow/assets/canvas-labels.css)를 보관소의 `.obsidian/snippets/`에 복사하고, Obsidian 설정의 CSS 스니펫 목록에서 켭니다. 이 설정은 보관소의 모든 캔버스에 적용되며, 다른 보관소에는 자동으로 설치되지 않습니다.
 
 ```powershell
 $skillRoot = if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME 'skills' } else { Join-Path $env:USERPROFILE '.codex/skills' }
@@ -69,7 +71,7 @@ Get-ChildItem -LiteralPath './skills' -Directory | ForEach-Object {
 
 갱신할 때는 저장소에서 `git pull --ff-only` 후 같은 복사 명령을 실행합니다. 설치본을 직접 수정했다면 먼저 저장소에 반영하거나 백업하세요. 복사는 기존 파일을 덮어쓰지만 저장소에서 삭제된 파일까지 제거하지는 않으므로 삭제된 항목은 별도로 확인합니다.
 
-이전 버전에서 옮길 때는 새 `workflow-game-design` 설치 후 스킬 폴더에서 기존 `show-game-flowchart` 사본을 제거합니다. `save-code-flowchart`를 설치한 뒤에는 기존 `show-code-flowchart` 설치본을 제거합니다. `show-plan`, `show-signature`, `workflow-planning-execute`를 설치한 뒤에는 기존 `show-result`와 `show-class-shape` 설치본을 제거합니다.
+이전 버전에서 옮길 때는 새 `devdocs-workflow-sceneflow` 설치 후 스킬 폴더에서 기존 `show-game-flowchart`와 `workflow-game-design` 사본을 제거하고, 새 `devdocs-workflow-planning-execute` 설치 후 기존 `workflow-planning-execute` 사본을 제거합니다. `devdocs-code-flowchart`를 설치한 뒤에는 기존 `show-code-flowchart`와 `save-code-flowchart` 설치본을 제거합니다. `show-plan`, `show-signature`, `devdocs-workflow-planning-execute`를 설치한 뒤에는 기존 `show-result`와 `show-class-shape` 설치본을 제거합니다. 새 `devdocs-workflow-sceneflow`를 설치한 뒤에는 기존 `organize-obsidian-assets` 설치본도 제거합니다.
 
 ## Codex 공통 작업 지침 설치 및 갱신
 
@@ -102,14 +104,14 @@ Copy-Item -LiteralPath './config/AGENTS.md' -Destination $instructionsPath -Forc
 
 | 요청 예시                                                                  | 스킬                                            |
 | ---------------------------------------------------------------------- | --------------------------------------------- |
-| “이번 작업계획을 저장해줘” / “정한 대로 작업계획에 반영해줘” / “작업계획대로 진행해” / “전체 계획에 완료 반영해줘” | `workflow-planning-execute`                   |
+| “이번 작업계획을 저장해줘” / “정한 대로 작업계획에 반영해줘” / “작업계획대로 진행해” / “전체 계획에 완료 반영해줘” | `devdocs-workflow-planning-execute`                   |
 | “설명 스킬 써서 계획 알려줘” / “설명 스킬로 알려줘”(계획을 이야기할 때) | `show-plan` |
 | “시그니처 스킬로 보여줘” / “시그니처 보여줘”                                      | `show-signature`                            |
 | “diff 스킬 써줘” / “디프 보여줘”                    | `show-diff`                                   |
-| “이 함수 순서도를 저장해줘” / “멀티 순서도를 Canvas로 저장해줘” / “기존 Canvas를 복사해서 수정해줘”     | `save-code-flowchart`                         |
-| “측정 포함 순서도를 저장해줘” / “이전 측정값으로 순서도를 저장해줘”                               | `save-code-flowchart`                         |
-| “기획서에 시안 추가” / “이 표의 원본 자료 정리해줘” (Obsidian 보관소) | `organize-obsidian-assets` |
-| “게임 기획서 만들어줘” / “기획서에 레시피와 보상 규칙 반영해줘” / “장면 전환 흐름을 그려줘” | `workflow-game-design` |
+| “이 함수 순서도를 저장해줘” / “멀티 순서도를 Canvas로 저장해줘” / “기존 순서도를 복사해서 수정해줘”     | `devdocs-code-flowchart`                         |
+| “측정 포함 순서도를 저장해줘” / “이전 측정값으로 순서도를 저장해줘”                               | `devdocs-code-flowchart`                         |
+| “장면 순서도 만들어줘” / “화면 순서도에 이 시안 추가해줘” | `devdocs-workflow-sceneflow` |
+| “타입별로 정리해줘” | `organize-by-type` |
 | “Foundation 커밋·푸시하고 지정 프로젝트에 적용해줘”                                     | `workflow-package-dev-push`                   |
 | “트리 스킬로 보여줘” / “텍스트 트리 스킬 써줘”                                | `show-text-tree`                              |
 | “이 C# 코드를 프로젝트 스타일에 맞춰 작성해줘”                                           | `csharp-project-style`                        |
@@ -122,7 +124,7 @@ Copy-Item -LiteralPath './config/AGENTS.md' -Destination $instructionsPath -Forc
 ## 관리 원칙
 
 - 각 스킬은 `skills/<스킬 이름>/SKILL.md`에 정의합니다.
-- 스킬은 다른 스킬을 부품처럼 조합합니다. `show-` 스킬은 다른 스킬을 링크 없이 “가진 에이전트 스킬 중 show-diff”처럼 이름으로 지정하고, 나머지 스킬은 SKILL.md를 링크합니다. 연결은 위에서 아래로만 둡니다(`workflow-planning-execute` → `show-plan` → `show-text-tree` → 공통 `show-diff`). `show-plan`은 `show-diff`도 직접 가리킵니다. `show-signature`와 `show-text-tree`는 달라지는 모양을 보여 줄 때 `show-diff`만 가리키고, `show-diff`는 다른 스킬을 가리키지 않습니다. 새 `show-` 스킬을 추가해도 `show-diff`는 고치지 않습니다. 같은 원칙은 한 스킬에만 두고 나머지는 그 스킬을 링크하거나 이름으로 지정합니다.
+- 스킬은 다른 스킬을 부품처럼 조합합니다. `show-` 스킬은 다른 스킬을 링크 없이 “가진 에이전트 스킬 중 show-diff”처럼 이름으로 지정하고, 나머지 스킬은 SKILL.md를 링크합니다. `devdocs-` 스킬이 파일 위치를 정할 때 쓰는 `organize-by-type`도 이름으로 지정합니다. 연결은 위에서 아래로만 둡니다(`devdocs-workflow-planning-execute` → `show-plan` → `show-text-tree` → 공통 `show-diff`). `show-plan`은 `show-diff`도 직접 가리킵니다. `show-signature`와 `show-text-tree`는 달라지는 모양을 보여 줄 때 `show-diff`만 가리키고, `show-diff`는 다른 스킬을 가리키지 않습니다. 새 `show-` 스킬을 추가해도 `show-diff`는 고치지 않습니다. 같은 원칙은 한 스킬에만 두고 나머지는 그 스킬을 링크하거나 이름으로 지정합니다.
 - 참고 문서는 해당 스킬의 `references/`에, 복사해서 사용하는 예시 캔버스와 첨부 자료는 `assets/`에 둡니다.
 - 쓰지 않는 스킬은 지우지 않고 `skills-archive/<스킬 이름>/`으로 옮겨 보관합니다. 플러그인과 Codex 설치 명령은 `skills/`만 읽으므로 보관한 스킬은 불러오지 않으며, 다시 쓰려면 `skills/`로 되돌립니다. 이미 Codex에 설치된 사본은 따로 지웁니다.
 - 스킬을 바꿔 커밋할 때는 `.claude-plugin/plugin.json`의 `version`도 올립니다. Claude Code는 설치할 때 받은 사본(`~/.claude/plugins/cache/`)을 쓰며, 버전이 같으면 업데이트에서 새로 받지 않습니다.

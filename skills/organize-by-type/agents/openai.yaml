@@ -1,0 +1,9 @@
+interface:
+  display_name: "Organize By Type"
+  short_description: "파일과 폴더를 정리합니다"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#0A6CFF"
+  default_prompt: "$organize-by-type 스킬로 파일을 정리해줘."
+policy:
+  allow_implicit_invocation: true

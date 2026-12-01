@@ -1,0 +1,10 @@
+/* Keep edge captions, group titles and collapse buttons at canvas scale while zooming. */
+.canvas-path-label-wrapper,
+.canvas-node .canvas-group-label,
+.canvas-node .collapse-button {
+  --zoom-multiplier: 1;
+}
+
+.canvas-node .canvas-group-label {
+  font-size: 3em;
+}
