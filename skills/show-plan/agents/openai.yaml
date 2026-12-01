@@ -1,6 +1,6 @@
 interface:
   display_name: "Show Plan"
-  short_description: "계획을 파일구조, 추가, 수정, 삭제로 나눠 설명합니다"
+  short_description: "계획을 파일구조, 추가, 삭제, 수정으로 나눠 설명합니다"
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#0A6CFF"
