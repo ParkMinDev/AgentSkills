@@ -1,6 +1,6 @@
 ---
 order: 3
-skill: "[[skills/show-class-shape/SKILL|show-class-shape]]"
+skill: "[[skills/show-signature/SKILL|show-signature]]"
 trigger: true
 body: true
 uses:

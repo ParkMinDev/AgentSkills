@@ -1,0 +1,9 @@
+interface:
+  display_name: "Show Plan"
+  short_description: "계획을 파일구조, 추가, 수정, 삭제로 나눠 설명합니다"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#0A6CFF"
+  default_prompt: "$show-plan 스킬로 계획을 알려줘."
+policy:
+  allow_implicit_invocation: true

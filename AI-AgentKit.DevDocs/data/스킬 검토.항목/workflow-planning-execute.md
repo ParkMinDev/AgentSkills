@@ -8,5 +8,5 @@ refs:
   - "[[skills/workflow-planning-execute/references/examples|examples.md]]"
   - "[[skills/workflow-planning-execute/agents/openai.yaml|openai.yaml]]"
 uses:
-  - "[[skills/show-result/SKILL|show-result]]"
+  - "[[skills/show-plan/SKILL|show-plan]]"
 ---
