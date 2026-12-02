@@ -1,0 +1,9 @@
+interface:
+  display_name: "Show Checklist (Unordered)"
+  short_description: "할 일을 진행·남은·완료 사항으로 나눠 체크리스트로 보여 줍니다"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#0A6CFF"
+  default_prompt: "$show-checklist-unordered 스킬로 남은 일을 체크리스트로 보여줘."
+policy:
+  allow_implicit_invocation: true
