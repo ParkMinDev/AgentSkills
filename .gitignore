@@ -12,5 +12,6 @@ Desktop.ini
 __pycache__/
 *.py[cod]
 /Ignore/
+/AI-AgentKit.DevDocs/
 /.obsidian/
 **/.claude-plugin/types/
