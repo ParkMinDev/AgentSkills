@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualize Flow · 계층 구조의 변화</title>
+<style>
+:root{color-scheme:light dark;--background:Canvas;--foreground:CanvasText;--muted:color-mix(in srgb,CanvasText 10%,Canvas);--green:light-dark(#087849,#56dc9c);--red:light-dark(#be3030,#ff8585)}
+body{max-width:980px;margin:0 auto;padding:clamp(10px,3vw,32px);font:15px/1.55 system-ui,sans-serif;background:Canvas;color:CanvasText}
+h2,h3{margin:0}
+.btn{font:inherit;font-size:14px;min-height:36px;min-width:36px;padding:5px 12px;border:1px solid color-mix(in srgb,CanvasText 22%,Canvas);border-radius:10px;background:Canvas;color:CanvasText;cursor:pointer}
+.btn:disabled{opacity:.46;cursor:default}
+.btn:hover:enabled{outline:1px solid currentColor}
+.btn-primary{color:Canvas;background:CanvasText}
+.text-small{font-size:12px}
+.text-muted{color:color-mix(in srgb,CanvasText 72%,Canvas)}
+@media(max-width:480px){.btn{padding-inline:7px;min-height:44px}}
+</style>
+</head>
+<body>
+<section id="visualize-flow-example" lang="ko" aria-label="계층 구조의 변화 단계">
+<style>
+#visualize-flow-example{display:grid;gap:14px;container-type:inline-size;--paper:color-mix(in srgb,var(--muted) 45%,var(--background));--wire:color-mix(in srgb,var(--foreground) 52%,var(--background));font-variant-numeric:tabular-nums}
+#visualize-flow-example .heading{padding:4px 80px 4px 0}
+#visualize-flow-example .pages{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:5px}
+#visualize-flow-example .pages>div:last-child{justify-self:end}
+#visualize-flow-example .map{height:270px;position:relative;background:var(--paper);border-radius:12px}
+#visualize-flow-example .connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#visualize-flow-example .point{position:absolute;display:grid;justify-items:center;transform:translate(-50%,-50%)}
+#visualize-flow-example .caption{position:absolute;top:calc(100% + 6px);font-size:13px;line-height:18px;white-space:nowrap;background:var(--paper);padding:0 2px;color:var(--foreground)}
+#visualize-flow-example .active .caption{font-weight:650}
+#visualize-flow-example .caption:before{content:attr(data-label)}
+#visualize-flow-example .end:before{content:"";position:absolute;inset:-4px;pointer-events:none;border:1px solid var(--wire);border-radius:12px}
+#visualize-flow-example .end .caption{top:calc(100% + 8px)}
+#visualize-flow-example .detail{display:grid;gap:8px}
+#visualize-flow-example .sentence{word-break:keep-all;line-height:1.6}
+#visualize-flow-example .tree{display:grid;align-content:center;padding:12px 0;border-radius:10px;overflow:hidden;background:var(--paper)}
+#visualize-flow-example .tree-row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;line-height:1.5;min-height:28px;padding:0 16px 0 4px}
+#visualize-flow-example .tree-text,#visualize-flow-example .mark{font:500 14px/1.7 ui-monospace,Consolas,monospace;white-space:pre}
+#visualize-flow-example .mark{text-align:center}
+#visualize-flow-example .annotation{font-size:12px;text-align:right}
+#visualize-flow-example .added{--tone:var(--green)}
+#visualize-flow-example .removed{--tone:var(--red)}
+#visualize-flow-example .added,#visualize-flow-example .removed{color:color-mix(in srgb,var(--tone) 65%,var(--foreground));background:color-mix(in srgb,var(--tone) 11%,var(--paper))}
+#visualize-flow-example .tree-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+#visualize-flow-example .tree-heading strong{font-weight:500}
+#visualize-flow-example [hidden]{display:none}
+@container(max-width:480px){
+ #visualize-flow-example .caption{font-size:11px}
+ #visualize-flow-example .tree-row{grid-template-columns:21px 1fr auto;padding:0 7px 0 0}
+ #visualize-flow-example .tree-text,#visualize-flow-example .mark{font-size:12px}
+ #visualize-flow-example .annotation{font-size:11px}
+ #visualize-flow-example .long{display:none}
+}
+#visualize-flow-example .step-nav{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#visualize-flow-example .forward{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+#visualize-flow-example .backward{flex-shrink:0}
+@container(max-width:545px){#visualize-flow-example .forward{display:grid;justify-items:stretch}}
+</style>
+<h2 class="heading">계층 구조의 변화</h2>
+<nav class="pages" aria-label="페이지 이동">
+ <div><button type="button" class="btn" data-prev aria-label="이전 페이지">‹ 이전<span class="long"> 페이지</span></button></div>
+ <span class="page-index" aria-live="polite"></span>
+ <div><button type="button" class="btn" data-next aria-label="다음 페이지">다음<span class="long"> 페이지</span> ›</button></div>
+</nav>
+<nav class="map" aria-label="단계 선택">
+ <svg class="connections" aria-hidden="true"></svg>
+</nav>
+<section class="detail" aria-live="polite">
+ <h3></h3>
+ <div class="sentence"></div>
+ <div class="tree-heading"><strong>항목 구조</strong><span class="text-small text-muted comparison"></span></div>
+ <div class="tree" role="list" aria-label="계층 구조"></div>
+</section>
+<nav class="step-nav" aria-label="단계 이동">
+ <div class="backward"><button type="button" class="btn" data-back>← 이전</button></div>
+ <div class="forward"></div>
+</nav>
+<script>
+(()=>{
+ const root=document.getElementById('visualize-flow-example');
+ const q=s=>root.querySelector(s),map=q('.map'),svg=q('.connections');
+ const data={
+  '1':['시작','초기 상태','Root 아래에 A와 B가 있습니다. A에는 C가 있고 B에는 하위 항목이 없습니다.'],
+  '2':['경로 선택','D를 B 아래에 두는 방법','D를 A에 추가한 뒤 B로 옮기거나, 처음부터 B에 추가할 수 있습니다. 취소하면 원래 구조가 유지됩니다.'],
+  '3A':['추가','A 아래에 D 추가','A의 마지막 항목으로 D를 추가합니다. C의 가지선만 바뀌고 상위 항목은 A로 유지됩니다.'],
+  '4A':['이동','D를 A에서 B로 이동','D의 상위 항목이 A에서 B로 바뀝니다. C는 A 아래에 남습니다.'],
+  '3B':['바로 추가','B 아래에 D 바로 추가','D를 처음부터 B 아래에 추가합니다. 4-A에서 이동을 마쳤을 때와 같은 구조가 됩니다.'],
+  '3C':['취소','변경 취소','D를 추가하지 않고 여기서 변경을 취소합니다.'],
+  'end':['종료','초기 상태로 종료','A 아래에 C만 있고 B는 비어 있습니다. 이 경로는 5단계로 이어지지 않습니다.'],
+  '5':['이름 변경','D의 이름을 E로 변경','두 경로 모두 B 아래에 D가 있습니다. 위치는 유지하고 이름만 E로 바꿉니다.'],
+  '6':['상태 변경','E 비활성화','B 아래에 있는 E의 상태를 활성에서 비활성으로 바꿉니다. 계층 구조는 유지됩니다.'],
+  '7':['완료','최종 상태','A 아래에는 C가, B 아래에는 비활성 상태의 E가 있습니다. 두 경로의 최종 결과는 같습니다.']
+ };
+ const routes={'1':['2'],'2':['3A','3B','3C'],'3A':['4A'],'4A':['5'],'3B':['5'],'3C':['end'],'5':['6'],'6':['7'],'7':[],end:[]};
+ const node={},button={};
+ const first=['1','2','3A','4A','3B','3C','end','5'],second=['5','6','7'];
+ let selected='2',page=1,branch='A';
+ function make(tag,cls,txt){
+  const el=document.createElement(tag);el.className=cls;if(txt!==undefined)el.textContent=txt;return el
+ }
+ function name(k){return k==='end'?'종료':k.replace(/^3([ABC])$/,'3-$1').replace('4A','4-A')}
+ for(const k of Object.keys(data)){
+  const terminal=routes[k].length===0;
+  const wrap=node[k]=make('div','point'+(terminal?' end':''));
+  const b=button[k]=make('button','btn',k==='end'?'◎':k);
+  b.type='button';b.setAttribute('aria-label',name(k)+' '+data[k][1]);
+  const caption=make('span','caption');caption.dataset.label=data[k][0];caption.setAttribute('aria-hidden','true');
+  wrap.append(b,caption);map.append(wrap);
+  b.onclick=()=>{
+   selected=k;
+   if(k==='3B')branch='B';
+   if(['1','2','3A','4A','3C','end'].includes(k))branch='A';
+   render();save();
+  }
+ }
+ function draw(){
+  const w=map.clientWidth,h=map.clientHeight;if(!w)return;
+  const cx=w/2,cy=Math.round(h/2)-10;
+  const pad=Math.max(29,Math.min(w*.085,70)),step=(w-2*pad)/4;
+  const left=pad+step,right=cx+step;
+  const pos=page===1?{'1':[pad,cy],'2':[left,cy],'3A':[cx,cy],'4A':[right,cy],'5':[w-pad,cy],'3C':[cx,cy-86],end:[right,cy-86],'3B':[cx,cy+86]}:
+   {'5':[pad+step*.45,cy],'6':[cx,cy],'7':[w-pad-step*.45,cy]};
+  svg.replaceChildren();
+  for(const [id,[x,y]] of Object.entries(pos)){
+   node[id].style.left=x+'px';node[id].style.top=y+'px';
+  }
+  const half=k=>button[k].offsetWidth/2+(['end','7'].includes(k)?4:0);
+  function line(d){
+   const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+   p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','var(--wire)');p.setAttribute('stroke-width','1.6');p.setAttribute('stroke-linejoin','round');p.setAttribute('stroke-linecap','round');svg.append(p);
+  }
+  function arrow(x,y,space){
+   if(space<10)return;
+   line('M'+(x-5)+' '+(y-3.4)+' L'+x+' '+y+' l-5 3.4');
+  }
+  function straight(a,b){
+   const start=pos[a][0]+half(a),finish=pos[b][0]-half(b)-1,y=pos[a][1];
+   line('M'+start+' '+y+' H'+finish);arrow(finish,y,finish-start);
+  }
+  function elbow(x0,y0,x1,y1,turn){
+   const r=Math.max(1,Math.min(11,(turn-x0)*.86,(x1-turn)*.86)),sign=Math.sign(y1-y0);
+   line('M'+x0+' '+y0+' H'+(turn-r)+' Q'+turn+' '+y0+' '+turn+' '+(y0+sign*r)+' V'+(y1-sign*r)+' Q'+turn+' '+y1+' '+(turn+r)+' '+y1+' H'+x1);
+   arrow(x1,y1,x1-turn-r)
+  }
+  if(page===1){
+   straight('1','2');straight('2','3A');straight('3A','4A');straight('4A','5');straight('3C','end');
+   const a=left+half('2'),b=cx-Math.max(half('3A'),half('3C'),half('3B'))-1;
+   for(const k of ['3C','3B'])elbow(a,cy,cx-half(k)-1,pos[k][1],(a+b)/2);
+   const finish=pos['5'][0]-half('5')-1;
+   elbow(cx+half('3B'),cy+86,finish,cy,(right+half('4A')+finish)/2);
+   const tail=pos['5'][0]+half('5');
+   if(w-tail>18)line('M'+tail+' '+cy+' H'+(w-17)+' m5 0h.5m4 0h.5m4 0h.5');
+  }else{
+   line('M5 '+cy+' h.5m5 0h.5m5 0H'+(pos['5'][0]-half('5')));
+   straight('5','6');straight('6','7');
+  }
+ }
+ const top=[' Root',' ├─ A'];
+ const base=[...top,' │  └─ C',' └─ B'];
+ function rows(k){
+  switch(k){
+   case '3A':return [...top,'-│  └─ C|이전 가지선','+│  ├─ C|가지선 변경','+│  └─ D|추가',' └─ B'];
+   case '4A':return [...top,'-│  ├─ C','+│  └─ C','-│  └─ D|이전 위치',' └─ B','+   └─ D|새 위치'];
+   case '3B':return [...base,'+   └─ D|추가'];
+   case '5':return [...base,'-   └─ D|이전 이름','+   └─ E|새 이름'];
+   case '6':return [...base,'-   └─ E|활성','+   └─ E|비활성'];
+   case '7':return [...base,'    └─ E|비활성'];
+   default:return base;
+  }
+ }
+
+ function navigate(target){
+  if(!target)return;
+  const oldTop=q('.detail').getBoundingClientRect().top;
+  if(!(page===1?first:second).includes(target))page=first.includes(target)?1:2;
+  button[target].click();
+  if(oldTop<0)q('.detail').scrollIntoView({block:'start',behavior:'instant'});
+ }
+ function stepNav(){
+  const prior=selected==='5'?(branch==='B'?'3B':'4A'):Object.keys(routes).find(k=>routes[k].includes(selected));
+  const back=q('[data-back]');
+  back.disabled=!prior;
+  back.onclick=()=>navigate(prior);
+  const targets=routes[selected];
+  q('.forward').replaceChildren(...targets.map(k=>{
+   const label=k==='end'?'종료':name(k)+' '+data[k][0];
+   const b=make('button',targets.length===1?'btn btn-primary':'btn',targets.length===1?'다음 →':label+' →');
+   b.type='button';b.setAttribute('aria-label','다음 단계 '+label);
+   b.onclick=()=>navigate(k);
+   return b;
+  }));
+ }
+ function render(){
+  q('.page-index').textContent=page+' / 2 페이지';
+  q('[data-prev]').disabled=page===1;q('[data-next]').disabled=page===2;
+  const visible=page===1?first:second;
+  for(const k of Object.keys(data)){
+   node[k].hidden=!visible.includes(k);
+   node[k].classList.toggle('active',k===selected);
+   button[k].className=k===selected?'btn btn-primary':'btn';
+   button[k].setAttribute('aria-current',k===selected?'step':'false');
+  }
+  q('h3').textContent=selected==='end'?data[selected][1]:name(selected)+'. '+data[selected][1];
+  q('.sentence').textContent=data[selected][2];
+  const prev={'3A':'2','3B':'2','4A':'3A','5':branch==='B'?'3B':'4A','6':'5'}[selected];
+  q('.comparison').textContent=prev?name(prev)+'단계와 비교':selected==='1'?'초기 상태':selected==='7'?'최종 상태':'구조 변경 없음';
+  q('.tree').replaceChildren(...rows(selected).map(r=>{
+   const [path,note='']=r.slice(1).split('|');
+   const row=make('div','tree-row'+(r[0]==='+'?' added':r[0]==='-'?' removed':''));
+   row.setAttribute('role','listitem');
+   row.append(make('span','mark',r[0]==='-'?'−':r[0]),make('span','tree-text',path),make('span','annotation',note));
+   return row;
+  }));stepNav();draw()
+ }
+ function save(){window.openai?.setWidgetState?.({modelContent:{selected,branch,title:data[selected][1]},privateContent:{page}}).catch(()=>{})}
+ function restore(s){
+  const m=s?.modelContent;
+  selected=Object.hasOwn(data,m?.selected)?m.selected:'2';branch=m?.branch==='B'?'B':'A';page=s?.privateContent?.page===2?2:1;render();
+ }
+ q('[data-prev]').onclick=()=>{page=1;render();save()};
+ q('[data-next]').onclick=()=>{page=2;render();save()};
+ restore(window.openai?.widgetState);
+ new ResizeObserver(draw).observe(map);
+ window.addEventListener('openai:set_globals',e=>{const g=e.detail?.globals;if(g&&'widgetState' in g)restore(g.widgetState)});
+})();
+</script>
+</section>
+</body>
+</html>

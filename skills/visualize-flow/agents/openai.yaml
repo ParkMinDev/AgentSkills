@@ -1,0 +1,9 @@
+interface:
+  display_name: "Visualize Flow"
+  short_description: "분기와 합류가 있는 흐름도에서 단계별 내용을 탐색합니다"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#0A6CFF"
+  default_prompt: "$visualize-flow 스킬로 이 과정을 단계별로 탐색할 수 있게 보여줘."
+policy:
+  allow_implicit_invocation: true

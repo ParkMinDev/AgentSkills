@@ -44,7 +44,7 @@ claude plugin install change-report@ai-agentkit
 | [organize-by-type](skills/organize-by-type/SKILL.md) | 파일 정리: 루트를 기준으로 파일 타입별로 나누고, 그 안을 용도별로 나눕니다. 타입별 정리를 요청하거나 유니티·옵시디언 파일의 위치를 정할 때 적용하며, 루트를 모르면 먼저 묻습니다. |
 | [workflow-package-dev-push](skills/workflow-package-dev-push/SKILL.md) | PackageDev와 자체 패키지의 의존 버전, 변경 이력, 커밋·푸시 및 지정 프로젝트 적용을 처리합니다.                                                                                                                                                                                                                                                       |
 | [show-text-tree](skills/show-text-tree/SKILL.md)                       | 결과물 표현: 트리를 요청하면 Unity 오브젝트·컴포넌트, 폴더·파일 및 일반 계층 정보를 텍스트 트리로 보여 줍니다. 변경을 표현할 때는 `show-diff`를 적용합니다.                                                                                                                                                                                                                                                         |
-| [show-text-tree-flow](skills/show-text-tree-flow/SKILL.md) | 결과물 표현: 계층 구조와 상태가 달라지는 과정을 초기 상태부터 단계별 트리로 보여 줍니다. |
+| [visualize-flow](skills/visualize-flow/SKILL.md) | 결과물 표현: `visualize`와 함께 [예시](skills/visualize-flow/assets/example.html)처럼 흐름도에서 경로를 선택하고 단계별 설명, 표, 트리 등을 탐색합니다. |
 | [csharp-project-style](skills/csharp-project-style/SKILL.md)           | Unity 및 일반 C# 코드의 선언·멤버 순서·비동기·직렬화 필드 스타일을 적용합니다.                                                                                                                                                                                                                                                                  |
 | [edit-libreoffice-document](skills/edit-libreoffice-document/SKILL.md) | LibreOffice가 여는 오피스 문서(스프레드시트·텍스트 문서·프레젠테이션·그림)를 UNO 연결(127.0.0.1:2002)로 읽고 고칩니다. 문서가 열려 있으면 닫지 않고 그 문서를 직접 고치고, 닫혀 있으면 숨김 상태로 열어 고친 뒤 닫습니다. |
 | [view-model-composition](skills/view-model-composition/SKILL.md)       | 뷰·모델·러너·바인더를 요청한 조합으로 구성하고, 책임·수명 및 uGUI 계층을 정리합니다.                                                                                                                                                                                                                                                                |
@@ -71,6 +71,8 @@ Get-ChildItem -LiteralPath './skills' -Directory | ForEach-Object {
 ```
 
 갱신할 때는 저장소에서 `git pull --ff-only` 후 같은 복사 명령을 실행합니다. 설치본을 직접 수정했다면 먼저 저장소에 반영하거나 백업하세요. 복사는 기존 파일을 덮어쓰지만 저장소에서 삭제된 파일까지 제거하지는 않으므로 삭제된 항목은 별도로 확인합니다.
+
+`visualize-flow`가 `show-text-tree-flow`를 대체합니다. 별도로 `visualize` 스킬이 필요합니다. 갱신 후 이전 이름인 `show-flow`와 `show-text-tree-flow`의 로컬 사본은 제거합니다.
 
 이전 버전에서 옮길 때는 새 `devdocs-workflow-sceneflow` 설치 후 스킬 폴더에서 기존 `show-game-flowchart`와 `workflow-game-design` 사본을 제거하고, 새 `devdocs-workflow-planning-execute` 설치 후 기존 `workflow-planning-execute` 사본을 제거합니다. `devdocs-code-flowchart`를 설치한 뒤에는 기존 `show-code-flowchart`와 `save-code-flowchart` 설치본을 제거합니다. `show-plan`, `show-signature`, `devdocs-workflow-planning-execute`를 설치한 뒤에는 기존 `show-result`와 `show-class-shape` 설치본을 제거합니다. 새 `devdocs-workflow-sceneflow`를 설치한 뒤에는 기존 `organize-obsidian-assets` 설치본도 제거합니다.
 
@@ -115,7 +117,7 @@ Copy-Item -LiteralPath './config/AGENTS.md' -Destination $instructionsPath -Forc
 | “타입별로 정리해줘” | `organize-by-type` |
 | “Foundation 커밋·푸시하고 지정 프로젝트에 적용해줘”                                     | `workflow-package-dev-push`                   |
 | “트리 스킬로 보여줘” / “텍스트 트리 스킬 써줘”                                | `show-text-tree`                              |
-| “구조 변화를 단계별 트리로 보여줘” / “트리 흐름 스킬 써줘” | `show-text-tree-flow` |
+| “비주얼라이즈 플로우로 보여줘” / “비주얼라이즈로 흐름도 보여줘” | `visualize-flow` |
 | “이 C# 코드를 프로젝트 스타일에 맞춰 작성해줘”                                           | `csharp-project-style`                        |
 | “뷰 만들어줘” / “모델 만들어줘” / “뷰 모델 러너 구조로 만들어줘” / “뷰 모델 바인더 구조로 만들어줘”        | `view-model-composition`                      |
 
