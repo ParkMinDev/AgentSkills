@@ -44,6 +44,7 @@ claude plugin install change-report@ai-agentkit
 | [organize-by-type](skills/organize-by-type/SKILL.md) | 파일 정리: 루트를 기준으로 파일 타입별로 나누고, 그 안을 용도별로 나눕니다. 타입별 정리를 요청하거나 유니티·옵시디언 파일의 위치를 정할 때 적용하며, 루트를 모르면 먼저 묻습니다. |
 | [workflow-package-dev-push](skills/workflow-package-dev-push/SKILL.md) | PackageDev와 자체 패키지의 의존 버전, 변경 이력, 커밋·푸시 및 지정 프로젝트 적용을 처리합니다.                                                                                                                                                                                                                                                       |
 | [show-text-tree](skills/show-text-tree/SKILL.md)                       | 결과물 표현: 트리를 요청하면 Unity 오브젝트·컴포넌트, 폴더·파일 및 일반 계층 정보를 텍스트 트리로 보여 줍니다. 변경을 표현할 때는 `show-diff`를 적용합니다.                                                                                                                                                                                                                                                         |
+| [show-text-tree-flow](skills/show-text-tree-flow/SKILL.md) | 결과물 표현: 계층 구조와 상태가 달라지는 과정을 초기 상태부터 단계별 트리로 보여 줍니다. |
 | [csharp-project-style](skills/csharp-project-style/SKILL.md)           | Unity 및 일반 C# 코드의 선언·멤버 순서·비동기·직렬화 필드 스타일을 적용합니다.                                                                                                                                                                                                                                                                  |
 | [edit-libreoffice-document](skills/edit-libreoffice-document/SKILL.md) | LibreOffice가 여는 오피스 문서(스프레드시트·텍스트 문서·프레젠테이션·그림)를 UNO 연결(127.0.0.1:2002)로 읽고 고칩니다. 문서가 열려 있으면 닫지 않고 그 문서를 직접 고치고, 닫혀 있으면 숨김 상태로 열어 고친 뒤 닫습니다. |
 | [view-model-composition](skills/view-model-composition/SKILL.md)       | 뷰·모델·러너·바인더를 요청한 조합으로 구성하고, 책임·수명 및 uGUI 계층을 정리합니다.                                                                                                                                                                                                                                                                |
@@ -114,6 +115,7 @@ Copy-Item -LiteralPath './config/AGENTS.md' -Destination $instructionsPath -Forc
 | “타입별로 정리해줘” | `organize-by-type` |
 | “Foundation 커밋·푸시하고 지정 프로젝트에 적용해줘”                                     | `workflow-package-dev-push`                   |
 | “트리 스킬로 보여줘” / “텍스트 트리 스킬 써줘”                                | `show-text-tree`                              |
+| “구조 변화를 단계별 트리로 보여줘” / “트리 흐름 스킬 써줘” | `show-text-tree-flow` |
 | “이 C# 코드를 프로젝트 스타일에 맞춰 작성해줘”                                           | `csharp-project-style`                        |
 | “뷰 만들어줘” / “모델 만들어줘” / “뷰 모델 러너 구조로 만들어줘” / “뷰 모델 바인더 구조로 만들어줘”        | `view-model-composition`                      |
 
