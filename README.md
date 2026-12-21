@@ -28,7 +28,7 @@ claude plugin install change-report@ai-agentkit
 기존 설치를 갱신할 때는 저장소에서 `git pull --ff-only` 후 `claude plugin update agent-skills@ai-agentkit --scope user`를 실행하고 Claude Code를 재시작합니다. 버전 0.5.0부터 `show-result`는 없어지고 계획 설명용 `show-plan`이 추가되었으며, `show-class-shape`는 `show-signature`로 이름이 바뀌었습니다. 버전 0.6.0부터 `workflow-game-design`은 `devdocs-workflow-sceneflow`로, `workflow-planning-execute`는 `devdocs-workflow-planning-execute`로, `save-code-flowchart`는 `devdocs-code-flowchart`로 이름이 바뀌었고, `organize-obsidian-assets`는 없어졌습니다. `devdocs-workflow-sceneflow`는 기획서 대신 화면 흐름도만 다룹니다. 화면 흐름도, 작업계획, 코드 순서도의 위치는 `organize-by-type`으로 정합니다. 세 파일 모두 이름에 `미완료`나 `완료`를 표시합니다. 기존 파일은 요청할 때만 옮깁니다. 공통 지침은 `~/.claude/CLAUDE.md`에 아래 한 줄을 두어 불러옵니다(경로는 PC에 맞게 수정).
 
 ```
-@D:/WorkSpace/ParkMinDev/Solutions/AI-AgentKit/config/AGENTS.md
+@D:/WorkSpace/ParkMinDev/Packages/AI-AgentKit/config/AGENTS.md
 ```
 
 ## 스킬 목록
