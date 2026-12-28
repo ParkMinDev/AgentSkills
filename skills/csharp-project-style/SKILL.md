@@ -1,12 +1,12 @@
 ---
 name: csharp-project-style
-description: Unity 및 일반 C# 프로젝트의 선언, 멤버 순서, 조건문, 주석, 비동기·구독 수명을 다룬다. 멤버를 Const Area, Static Area, Instance Area 순으로 배치한다. 뷰·프레젠터 설계와 프로젝트 전체 일괄 재정렬은 별도 요청 범위다.
+description: Unity 및 일반 C# 프로젝트의 선언, 멤버 순서, 정적 메서드 사용 기준, 조건문, 주석, 비동기·구독 수명을 다룬다. 멤버를 Const Area, Static Area, Instance Area 순으로 배치한다. 뷰·프레젠터 설계와 프로젝트 전체 일괄 재정렬은 별도 요청 범위다.
 ---
 이 스킬은 C# 코드의 멤버를 Const, Static, Instance Area 순으로 배치하고, 선언, 조건문, 주석, 비동기·구독 수명을 정해진 규칙에 맞춰 작성하고 수정하는 방법론이다. 자세한 사항은 아래를 따른다.
 
 ## 멤버 배치
 
-대영역은 예시의 구분선을 쓰고, 소영역은 `// - 이름 -`으로 표시한다. 없는 영역은 생략하고, 영역을 채우려고 멤버를 만들지 않는다.
+핵심 실행 흐름을 먼저 읽을 수 있도록 멤버를 배치한다. 대영역은 예시의 구분선을 쓰고, 소영역은 `// - 이름 -`으로 표시한다. 없는 영역은 생략하고, 영역을 채우려고 멤버를 만들지 않는다.
 
 | 대영역 | 배치 순서 |
 | --- | --- |
@@ -15,9 +15,10 @@ description: Unity 및 일반 C# 프로젝트의 선언, 멤버 순서, 조건�
 | Instance Area | Construct → Public Methods → Public Properties → Public Events → Handler → Private & Protected → Class Struct Enum |
 
 - `Const Area`에는 클래스에 선언한 `const` 멤버만 둔다. `static readonly`는 접근 범위에 맞는 정적 필드 위치에 둔다.
+- `static` 메서드는 싱글톤 접근, 정적 유틸리티 등 클래스 단위로 제공할 명확한 이유가 있을 때만 사용한다. 인스턴스에서 사용하는 비공개 메서드는 필드 참조 여부와 관계없이 인스턴스 메서드로 작성한다.
 - 메서드는 `public` 다음에 `internal`을 배치한다. 비공개·보호 영역은 필드 → 프로퍼티 → 메서드 순서다.
 - UnityEvent는 이벤트 영역에, Awake·Update 같은 Unity 메시지는 Handler에 둔다.
-- 명시적으로 `static`인 중첩 클래스는 Static Class에 둔다. 나머지 중첩 타입은 Class Struct Enum에 공개 타입부터 두고, 각 접근 범위에서 class → struct → enum 순으로 배치한다.
+- 특정 중첩 클래스에서만 사용하는 메서드는 해당 클래스에 둔다. 명시적으로 `static`인 중첩 클래스는 Static Class에 둔다. 나머지 중첩 타입은 Class Struct Enum에 공개 타입부터 두고, 각 접근 범위에서 class → struct → enum 순으로 배치한다.
 
 ## 예시
 
@@ -55,11 +56,6 @@ public sealed class RetryJob {
     // - Static Private & Protected -
     static readonly CancellationTokenSource shutdown = new();
 
-    // - Static Class -
-    static class RetrySchedule {
-        public static TimeSpan GetDelay(int attempt) => TimeSpan.FromMilliseconds(100 * attempt);
-    }
-
     // ==================== Instance Area =====================
 
     // - Construct -
@@ -82,7 +78,7 @@ public sealed class RetryJob {
             if (await operation(run.Token)) return Finish(attempt, JobOutcome.Succeeded);
 
             if (attempt < MaxAttempts) {
-                await Task.Delay(RetrySchedule.GetDelay(attempt), run.Token);
+                await Task.Delay(GetDelay(attempt), run.Token);
             }
         }
 
@@ -100,6 +96,7 @@ public sealed class RetryJob {
 
     // - Private & Protected -
     readonly Func<CancellationToken, Task<bool>> operation;
+    TimeSpan GetDelay(int attempt) => TimeSpan.FromMilliseconds(100 * attempt);
     JobResult Finish(int attempts, JobOutcome outcome) {
         JobResult result = new(attempts, outcome);
         AnyJobFinished?.Invoke(result);
